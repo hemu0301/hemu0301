@@ -1,0 +1,33 @@
+trigger: none
+
+pool: hemuagentpool
+
+steps:
+- task: TerraformInstaller@1
+  inputs:
+    terraformVersion: 'latest'
+
+- task: TerraformTask@5
+  inputs:
+    provider: 'azurerm'
+    command: 'init'
+    workingDirectory: '$(System.DefaultWorkingDirectory)/todainfra'
+    backendServiceArm: 'hemuconnection1'
+    backendAzureRmStorageAccountName: 'hemustorage'
+    backendAzureRmContainerName: 'hemucontainer'
+    backendAzureRmKey: 'hemu.tfstate'
+
+- task: TerraformTask@5
+  inputs:
+    provider: 'azurerm'
+    command: 'plan'
+    workingDirectory: '$(System.DefaultWorkingDirectory)/todainfra'
+    environmentServiceNameAzureRM: 'hemuconnection1'
+
+- task: TerraformTask@5
+  inputs:
+    provider: 'azurerm'
+    command: 'apply'
+    workingDirectory: '$(System.DefaultWorkingDirectory)/todainfra'
+    commandOptions: '--auto-approve'
+    environmentServiceNameAzureRM: 'hemuconnection1'
