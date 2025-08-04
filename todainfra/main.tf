@@ -1,14 +1,14 @@
 module "resource_group" {
   source              = "../modules/azurerm_resource_group"
   resource_group_name = "hemurg"
-  location            = "east us"
+  location            = "Central India"
 }
 
 module "virtual_network" {
   depends_on          = [module.resource_group]
   source              = "../modules/azurerm_virtual_network"
   vnet_name           = "hemuvnet"
-  location            = "east us"
+  location            = "Central India"
   address_space       = ["10.0.0.0/16"]
   resource_group_name = "hemurg"
 }
@@ -26,14 +26,14 @@ module "forntend_public_ip" {
   source              = "../modules/azurerm_public_ip"
   public_ip_name      = "frontendip"
   resource_group_name = "hemurg"
-  location            = "east us"
+  location            = "Central India"
   allocation_method   = "Static"
 }
 module "frontend_virtual_machine" {
   depends_on          = [module.resource_group, module.virtual_network, module.frontend_subnet, module.forntend_public_ip]
   source              = "../modules/azurerm_virtual_machine"
   nic_name            = "hemunic-frontend"
-  location            = "east us"
+  location            = "Central India"
   resource_group_name = "hemurg"
 
   vm_name        = "frontendhemuvm"
@@ -61,14 +61,14 @@ module "backend_public_ip" {
   source              = "../modules/azurerm_public_ip"
   public_ip_name      = "backendip"
   resource_group_name = "hemurg"
-  location            = "east us"
+  location            = "Central India"
   allocation_method   = "Static"
 }
 module "backend_virtual_machine" {
   depends_on          = [module.resource_group, module.virtual_network, module.backend_subnet, module.backend_public_ip]
   source              = "../modules/azurerm_virtual_machine"
   nic_name            = "hemunic-backend"
-  location            = "east us"
+  location            = "Central India"
   resource_group_name = "hemurg"
 
   vm_name        = "backendhemuvm"

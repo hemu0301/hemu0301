@@ -5,11 +5,18 @@ terraform {
       version = "4.36.0"
     }
   }
+  backend "azurerm" {
+    resource_group_name  = "AnujPipe-rg"
+    storage_account_name = "hemustorage"
+    container_name       = "hemucontainer"
+    key                  = "hemu.tfstate"
+
+  }
 }
 
 provider "azurerm" {
   features {
 
   }
-  subscription_id = "7e2be9af-a66a-4901-a4da-58be3e80552c"
+  subscription_id = "4a8937a7-b294-4a1f-8d31-79bbb1a4c17f"
 }
